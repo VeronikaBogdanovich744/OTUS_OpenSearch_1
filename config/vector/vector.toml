@@ -1,0 +1,38 @@
+[sources.docker_logs]
+#type = "docker_logs"
+type = "file"
+include = ["/logs/opensearch/**/*.log"]
+
+# важно для корректного чтения
+read_from = "beginning"
+
+[transforms.add_meta]
+type = "remap"
+inputs = ["docker_logs"]
+
+source = '''
+.file = .file
+'''
+
+[sinks.console]
+type = "console"
+#inputs = ["parse"]
+inputs = ["docker_logs"]
+encoding.codec = "json"
+
+[sinks.opensearch]
+type = "elasticsearch"
+api_version = "v7" #"auto"
+#inputs = ["parse"]
+inputs = ["docker_logs"]
+endpoints = ["https://opensearch-master1:9200"]
+[sinks.opensearch.tls]
+verify_certificate = false
+
+[sinks.opensearch.auth]
+strategy = "basic"
+user = "admin"
+password = "${OPENSEARCH_INITIAL_ADMIN_PASSWORD}"
+
+[sinks.opensearch.bulk]
+index = "self-monitoring"

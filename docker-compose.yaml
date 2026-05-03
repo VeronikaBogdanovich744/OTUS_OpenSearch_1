@@ -1,0 +1,245 @@
+services:
+  opensearch-master1:
+    image: opensearchproject/opensearch:3
+    container_name: opensearch-master1
+    logging:
+      driver: json-file
+      options:
+        labels: com.docker.compose.service
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-master1
+      - discovery.seed_hosts=opensearch-master1,opensearch-master2,opensearch-master3,opensearch-data1,opensearch-data2,opensearch-data3
+      - cluster.initial_cluster_manager_nodes=opensearch-master1,opensearch-master2,opensearch-master3
+      - node.roles=cluster_manager
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-master1-data:/usr/share/opensearch/data
+      - ./logs/opensearch/master1:/usr/share/opensearch/logs
+      - ./config/log4j2.properties:/usr/share/opensearch/config/log4j2.properties
+    ports:
+      - 9200:9200
+      - 9600:9600
+    networks:
+      - opensearch-net
+    mem_limit: 700m
+    cpus: 0.5
+
+  opensearch-master2:
+    image: opensearchproject/opensearch:3
+    container_name: opensearch-master2
+    logging:
+      driver: json-file
+      options:
+        labels: com.docker.compose.service
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-master2
+      - discovery.seed_hosts=opensearch-master1,opensearch-master2,opensearch-master3,opensearch-data1,opensearch-data2,opensearch-data3
+      - cluster.initial_cluster_manager_nodes=opensearch-master1,opensearch-master2,opensearch-master3
+      - node.roles=cluster_manager
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m 
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-master2-data:/usr/share/opensearch/data
+      - ./logs/opensearch/master2:/usr/share/opensearch/logs
+      - ./config/log4j2.properties:/usr/share/opensearch/config/log4j2.properties
+    networks:
+      - opensearch-net
+    mem_limit: 700m
+    cpus: 0.5
+
+  opensearch-master3:
+    image: opensearchproject/opensearch:3
+    container_name: opensearch-master3
+    logging:
+      driver: json-file
+      options:
+        labels: com.docker.compose.service
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-master3
+      - discovery.seed_hosts=opensearch-master1,opensearch-master2,opensearch-master3,opensearch-data1,opensearch-data2,opensearch-data3
+      - cluster.initial_cluster_manager_nodes=opensearch-master1,opensearch-master2,opensearch-master3
+      - node.roles=cluster_manager
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-master3-data:/usr/share/opensearch/data
+      - ./logs/opensearch/master3:/usr/share/opensearch/logs
+      - ./config/log4j2.properties:/usr/share/opensearch/config/log4j2.properties
+    networks:
+      - opensearch-net
+    mem_limit: 700m
+    cpus: 0.5
+
+  opensearch-data1:
+    image: opensearchproject/opensearch:3
+    container_name: opensearch-data1
+    logging:
+      driver: json-file
+      options:
+        labels: com.docker.compose.service
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-data1
+      - discovery.seed_hosts=opensearch-master1,opensearch-master2,opensearch-master3,opensearch-data1,opensearch-data2,opensearch-data3
+      - cluster.initial_cluster_manager_nodes=opensearch-master1,opensearch-master2,opensearch-master3
+      - node.roles=data,ingest
+      - node.attr.storage_tier=hot
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-data1:/usr/share/opensearch/data
+      - ./logs/opensearch/data1:/usr/share/opensearch/logs
+      - ./config/log4j2.properties:/usr/share/opensearch/config/log4j2.properties
+    networks:
+      - opensearch-net
+    mem_limit: 700m
+    cpus: 0.5
+
+  opensearch-data2:
+    image: opensearchproject/opensearch:3
+    container_name: opensearch-data2
+    logging:
+      driver: json-file
+      options:
+        labels: com.docker.compose.service
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-data2
+      - discovery.seed_hosts=opensearch-master1,opensearch-master2,opensearch-master3,opensearch-data1,opensearch-data2,opensearch-data3
+      - cluster.initial_cluster_manager_nodes=opensearch-master1,opensearch-master2,opensearch-master3
+      - node.roles=data,ingest
+      - node.attr.storage_tier=hot
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-data2:/usr/share/opensearch/data
+      - ./logs/opensearch/data2:/usr/share/opensearch/logs
+      - ./config/log4j2.properties:/usr/share/opensearch/config/log4j2.properties
+    networks:
+      - opensearch-net
+    mem_limit: 700m
+    cpus: 0.5
+
+  opensearch-data3:
+    image: opensearchproject/opensearch:3
+    container_name: opensearch-data3
+    logging:
+      driver: json-file
+      options:
+        labels: com.docker.compose.service
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-data3
+      - discovery.seed_hosts=opensearch-master1,opensearch-master2,opensearch-master3,opensearch-data1,opensearch-data2,opensearch-data3
+      - cluster.initial_cluster_manager_nodes=opensearch-master1,opensearch-master2,opensearch-master3
+      - node.roles=data,ingest
+      - node.attr.storage_tier=warm
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms256m -Xmx256m
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-data3:/usr/share/opensearch/data
+      - ./logs/opensearch/data3:/usr/share/opensearch/logs
+      - ./config/log4j2.properties:/usr/share/opensearch/config/log4j2.properties
+    networks:
+      - opensearch-net
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+          cpus: "0.50"
+        reservations:
+          memory: 300m  
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:3
+    container_name: opensearch-dashboards
+    environment:
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ports:
+      - 5601:5601
+    expose:
+      - "5601" 
+    volumes:
+      - ./config/opensearch-dashboards/opensearch_dashboards.yml:/usr/share/opensearch-dashboards/config/opensearch_dashboards.yml:ro
+    networks:
+      - opensearch-net
+    mem_limit: 400m
+    cpus: 0.3
+
+  vector:
+    image: timberio/vector:0.55.0-debian
+    container_name: vector
+    environment:
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    volumes:
+      - ./logs/opensearch:/logs/opensearch:ro    
+      - ./config/vector/vector.toml:/etc/vector/vector.toml:ro
+    command: ["--config", "/etc/vector/vector.toml"]
+    networks:
+      - opensearch-net
+    mem_limit: 200m
+    cpus: 0.2
+
+volumes:
+  opensearch-master1-data:
+  opensearch-master2-data:
+  opensearch-master3-data:
+  opensearch-data1:
+  opensearch-data2:
+  opensearch-data3:
+
+networks:
+  opensearch-net:
+    driver: bridge
